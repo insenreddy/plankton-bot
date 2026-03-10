@@ -476,9 +476,12 @@ export default function App() {
     if (!runningRef.current || !candidates.length) return;
 
     if (openRef.current.length >= MAX_OPEN_POSITIONS) {
-      addLog("scan","Max positions reached",`${MAX_OPEN_POSITIONS} open — waiting for TP/SL to trigger before opening more`);
-      return;
-    }
+            const alreadyLogged = log.some(e => e.question === "Max positions reached");
+            if (!alreadyLogged) {
+                  addLog("scan", "Max positions reached", `${MAX_OPEN_POSITIONS} open — waiting for TP/SL to trigger before opening more`);
+            }
+  return;
+}
 
     const openConditions = new Set(openRef.current.map(p => p.conditionId));
     const fresh = candidates.filter(m => !openConditions.has(m.conditionId));
